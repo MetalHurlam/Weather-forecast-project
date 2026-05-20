@@ -1,0 +1,91 @@
+/* style.css */
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 50px;
+}
+
+input, button {
+  padding: 10px;
+  margin: 5px;
+}
+
+#weatherResult {
+  margin-top: 20px;
+}
+
+.forecast-card {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin: 10px auto;
+  max-width: 300px;
+  border-radius: 8px;
+}
+
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 50px;
+  background-color: white;
+  color: black;
+
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dark-mode {
+  background-color: #121212;
+  color: white;
+}
+
+input,
+button {
+  padding: 10px;
+  margin: 5px;
+}
+
+.forecast-card {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin: 10px auto;
+  max-width: 300px;
+  border-radius: 8px;
+}
+
+.dark-mode .forecast-card {
+  background-color: #1e1e1e;
+  border-color: #444;
+}
+
+#themeToggle {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#themeToggle:hover {
+  background-color: #0056b3;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+}
+@media (max-width: 600px) {
+  .forecast-card {
+    width: 90%;
+  }
+}
+
+button {
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
