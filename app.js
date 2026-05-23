@@ -46,11 +46,17 @@ async function getWeather(city) {
 function displayWeather(data) {
   const result = document.getElementById("weatherResult");
   result.innerHTML = `
-    <h2>${data.name}, ${data.sys.country}</h2>
-    <p>Temperature: ${data.main.temp.toFixed(1)}°C</p>
-    <p>Weather: ${data.weather[0].description}</p>
-    <p>Humidity: ${data.main.humidity}%</p>
-    <p>Wind: ${data.wind.speed} m/s</p>
+    <div class="col-12">
+      <div class="card weather-card shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title">${data.name}, ${data.sys.country}</h2>
+          <p class="card-text mb-1">Temperature: <strong>${data.main.temp.toFixed(1)}°C</strong></p>
+          <p class="card-text mb-1">Weather: <strong>${data.weather[0].description}</strong></p>
+          <p class="card-text mb-1">Humidity: <strong>${data.main.humidity}%</strong></p>
+          <p class="card-text mb-0">Wind: <strong>${data.wind.speed} m/s</strong></p>
+        </div>
+      </div>
+    </div>
   `;
 }
 
@@ -81,6 +87,10 @@ async function getForecast(city) {
   }
 }
 
+function celsiusToFahrenheit(celsius) {
+  return (celsius * 9 / 5 + 32).toFixed(1);
+}
+
 function displayForecast(data) {
   const dailyForecasts = {};
 
@@ -92,21 +102,31 @@ function displayForecast(data) {
     }
   });
 
-  let html = `<h2>5-Day Forecast for ${data.city.name}</h2>`;
+  let html = `
+    <div class="col-12 mb-3">
+      <h2 class="h4">5-Day Forecast for ${data.city.name}</h2>
+    </div>
+    <div class="forecast-grid col-12">
+  `;
 
   Object.keys(dailyForecasts).slice(0, 5).forEach(date => {
     const forecast = dailyForecasts[date];
+    const tempF = celsiusToFahrenheit(forecast.main.temp);
 
     html += `
-      <div class="forecast-card">
-        <h3>${date}</h3>
-        <p>Temp: ${forecast.main.temp}°C</p>
-        <p>Weather: ${forecast.weather[0].description}</p>
-        <p>Humidity: ${forecast.main.humidity}%</p>
-        <p>Wind: ${forecast.wind.speed} m/s</p>
+      <div class="card weather-card shadow-sm">
+        <div class="card-body">
+          <h3 class="h5">${date}</h3>
+          <p class="mb-1">Temp: <strong>${tempF}°F</strong></p>
+          <p class="mb-1">Weather: <strong>${forecast.weather[0].description}</strong></p>
+          <p class="mb-1">Humidity: <strong>${forecast.main.humidity}%</strong></p>
+          <p class="mb-0">Wind: <strong>${forecast.wind.speed} m/s</strong></p>
+        </div>
       </div>
     `;
   });
+
+  html += `</div>`;
 
   document.getElementById("weatherResult").innerHTML = html;
 }
